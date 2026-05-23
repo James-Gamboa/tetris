@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-press-start);
+  --font-sans: var(--font-dm-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: #070b14;
+  --foreground: #e8f4ff;
+  --card: #0f1628;
+  --card-foreground: #e8f4ff;
+  --primary: #22d3ee;
+  --primary-foreground: #042f3a;
+  --secondary: #1a2440;
+  --secondary-foreground: #b8d4f0;
+  --muted: #141e34;
+  --muted-foreground: #7b93b8;
+  --accent: #f472b6;
+  --accent-foreground: #3b1028;
+  --destructive: #fb7185;
+  --border: #243352;
+  --ring: #22d3ee;
+  --radius: 0.75rem;
+
+  --grid-well: #0a1020;
+  --grid-line: #1a2744;
+  --piece-locked: #1e3a8a;
+
+  --piece-orange: #f97316;
+  --piece-red: #ef4444;
+  --piece-purple: #a855f7;
+  --piece-green: #22c55e;
+  --piece-blue: #3b82f6;
+}
+
+@layer utilities {
+  .bg-piece-orange {
+    background: linear-gradient(145deg, #fdba74 0%, var(--piece-orange) 45%, #c2410c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(249, 115, 22, 0.45);
+  }
+
+  .bg-piece-red {
+    background: linear-gradient(145deg, #fca5a5 0%, var(--piece-red) 45%, #b91c1c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(239, 68, 68, 0.45);
+  }
+
+  .bg-piece-purple {
+    background: linear-gradient(145deg, #d8b4fe 0%, var(--piece-purple) 45%, #7e22ce 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(168, 85, 247, 0.45);
+  }
+
+  .bg-piece-green {
+    background: linear-gradient(145deg, #86efac 0%, var(--piece-green) 45%, #15803d 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(34, 197, 94, 0.45);
+  }
+
+  .bg-piece-blue {
+    background: linear-gradient(145deg, #93c5fd 0%, var(--piece-blue) 45%, #1d4ed8 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(59, 130, 246, 0.45);
+  }
+
+  .bg-piece-locked {
+    background: linear-gradient(145deg, #3b82f6 0%, var(--piece-locked) 55%, #1e3a8a 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .arcade-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.18), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(244, 114, 182, 0.12), transparent 50%),
+      radial-gradient(ellipse 50% 30% at 0% 80%, rgba(59, 130, 246, 0.1), transparent 45%),
+      var(--background);
+  }
+
+  .arcade-scanlines::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    border-radius: inherit;
+  }
+
+  .grid-well {
+    background-color: var(--grid-well);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    box-shadow:
+      inset 0 0 30px rgba(0, 0, 0, 0.65),
+      0 0 0 2px var(--border),
+      0 0 24px rgba(34, 211, 238, 0.15);
+  }
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.font-display {
+  font-family: var(--font-display), monospace;
+}
