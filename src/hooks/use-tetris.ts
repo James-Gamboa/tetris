@@ -29,7 +29,7 @@ const createInitialState = (): GameState => ({
   grid: createInitialGrid(),
   currentPosition: 4,
   currentRotation: 0,
-  currentPieceIndex: Math.floor(Math.random() * TETROMINOES.length),
+  currentPieceIndex: Math.floor(randomFloat() * TETROMINOES.length),
   nextPieceIndex: 0,
   score: 0,
   isRunning: false,
@@ -165,7 +165,7 @@ export const useTetris = () => {
       grid: clearedGrid,
       score: current.score + scoreDelta,
       currentPieceIndex: nextPieceIndex,
-      nextPieceIndex: Math.floor(Math.random() * TETROMINOES.length),
+      nextPieceIndex: Math.floor(randomFloat() * TETROMINOES.length),
       currentRotation: 0,
       currentPosition: 4,
     };
@@ -304,7 +304,7 @@ export const useTetris = () => {
       ...current,
       hasStarted: true,
       isRunning: true,
-      nextPieceIndex: Math.floor(Math.random() * TETROMINOES.length),
+      nextPieceIndex: Math.floor(randomFloat() * TETROMINOES.length),
     }));
 
     timerRef.current = setInterval(() => {
@@ -323,3 +323,8 @@ export const useTetris = () => {
     toggleGame,
   };
 };
+
+/** Uniform float in [0, 1) backed by the Web Crypto API. */
+function randomFloat(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}
