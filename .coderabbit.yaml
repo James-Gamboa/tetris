@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-ES
+early_access: false
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/pnpm-lock.yaml"
+    - "!**/yarn.lock"
+    - "!**/*.min.js"
+    - "!**/dist/**"
+    - "!**/build/**"
+  path_instructions:
+    - path: "app/**"
+      instructions: >-
+        Next.js App Router. Check server/client component boundaries,
+        metadata, caching and revalidation of external fetches.
+    - path: "**/*.{ts,tsx,js,jsx}"
+      instructions: >-
+        Flag accessibility issues, hardcoded secrets, unnecessary client
+        components and missing error handling around network calls.
+  tools:
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    semgrep:
+      enabled: true
+    markdownlint:
+      enabled: true
+chat:
+  auto_reply: true
